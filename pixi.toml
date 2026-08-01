@@ -1,0 +1,13 @@
+[workspace]
+name = "inkling-small"
+platforms = ["osx-arm64", { platform = "linux-64", cuda = "12.9", glibc = "2.34" }, { platform = "linux-aarch64", cuda = "12.9", glibc = "2.34" }]
+channels = ["https://prefix.dev/inference-extensions", "conda-forge"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+huggingface_hub = ">=1.26.0,<2"
+# Keep the build = "laguna*" here. I might upload other llama.cpp builds in the future.
+# By keeping the build, you can get updates via `pixi update` without switching to a different fork.
+"llama.cpp" = { version = "*", build = "unsloth_inkling_*" }
